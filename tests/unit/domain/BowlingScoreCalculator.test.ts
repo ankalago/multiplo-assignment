@@ -85,5 +85,47 @@ describe('BowlingScoreCalculator', () => {
       expect(calculator.calculate(rolls)).toBe(30);
     });
   });
+
+  describe('calculate - 10th frame bonus', () => {
+    it('should calculate 10th frame with spare and bonus roll', () => {
+      // Frames 1-9: all zeros (0 points)
+      // Frame 10: 5 + 5 (spare) + 5 (bonus) = 15
+      // Total: 15
+      const rolls = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 5];
+      expect(calculator.calculate(rolls)).toBe(15);
+    });
+
+    it('should calculate 10th frame with strike and two bonus rolls', () => {
+      // Frames 1-9: all zeros (0 points)
+      // Frame 10: 10 + 3 + 4 = 17
+      // Total: 17
+      const rolls = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 3, 4];
+      expect(calculator.calculate(rolls)).toBe(17);
+    });
+
+    it('should calculate 10th frame with three strikes', () => {
+      // Frames 1-9: all zeros (0 points)
+      // Frame 10: 10 + 10 + 10 = 30
+      // Total: 30
+      const rolls = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 10, 10];
+      expect(calculator.calculate(rolls)).toBe(30);
+    });
+
+    it('should calculate 10th frame spare after strike with bonus', () => {
+      // Frames 1-9: all zeros (0 points)
+      // Frame 10: 10 + 5 + 5 = 20
+      // Total: 20
+      const rolls = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 5, 5];
+      expect(calculator.calculate(rolls)).toBe(20);
+    });
+
+    it('should calculate 10th frame normal rolls without bonus', () => {
+      // Frames 1-9: all zeros (0 points)
+      // Frame 10: 3 + 6 = 9
+      // Total: 9
+      const rolls = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6];
+      expect(calculator.calculate(rolls)).toBe(9);
+    });
+  });
 });
 
