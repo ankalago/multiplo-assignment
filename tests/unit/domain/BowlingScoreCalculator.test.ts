@@ -57,5 +57,33 @@ describe('BowlingScoreCalculator', () => {
       expect(calculator.calculate(rolls)).toBe(300);
     });
   });
+
+  describe('calculate - spares', () => {
+    it('should calculate score for a single spare followed by normal rolls', () => {
+      // Frame 1: 5 + 5 (spare) + 3 (bonus) = 13
+      // Frame 2: 3 + 4 = 7
+      // Frames 3-10: 0
+      // Total: 13 + 7 = 20
+      const rolls = [5, 5, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+      expect(calculator.calculate(rolls)).toBe(20);
+    });
+
+    it('should calculate score for all 5/ spares = 150', () => {
+      // 5/5/5/5/5/5/5/5/5/5/5 → 150
+      // Each frame: 10 + 5 (bonus) = 15
+      // 10 frames * 15 = 150
+      const rolls = [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5];
+      expect(calculator.calculate(rolls)).toBe(150);
+    });
+
+    it('should calculate score for spare followed by strike', () => {
+      // Frame 1: 5 + 5 (spare) + 10 (bonus) = 20
+      // Frame 2: 10 + 0 + 0 = 10
+      // Frames 3-10: 0
+      // Total: 20 + 10 = 30
+      const rolls = [5, 5, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+      expect(calculator.calculate(rolls)).toBe(30);
+    });
+  });
 });
 

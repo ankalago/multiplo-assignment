@@ -46,5 +46,33 @@ describe('SequenceParser', () => {
       expect(result).toEqual([10, 4, 5, 10, 2, 3]);
     });
   });
+
+  describe('parse - spares', () => {
+    it('should parse spare as 10 minus previous roll', () => {
+      const result = parser.parse('5/');
+      expect(result).toEqual([5, 5]);
+    });
+
+    it('should parse spare after 0 as 10', () => {
+      const result = parser.parse('0/');
+      expect(result).toEqual([0, 10]);
+    });
+
+    it('should parse spare after 9 as 1', () => {
+      const result = parser.parse('9/');
+      expect(result).toEqual([9, 1]);
+    });
+
+    it('should parse all spares sequence', () => {
+      // 5/5/5/5/5/5/5/5/5/5/5 = 21 characters, 21 rolls
+      const result = parser.parse('5/5/5/5/5/5/5/5/5/5/5');
+      expect(result).toEqual([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]);
+    });
+
+    it('should parse mixed spares and numbers', () => {
+      const result = parser.parse('3/45');
+      expect(result).toEqual([3, 7, 4, 5]);
+    });
+  });
 });
 
