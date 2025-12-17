@@ -1,5 +1,5 @@
 import 'reflect-metadata';
-import { SequenceParser } from '../../../src/domain/services/SequenceParser';
+import { SequenceParser } from '../../../src/domain/services';
 
 describe('SequenceParser', () => {
   let parser: SequenceParser;

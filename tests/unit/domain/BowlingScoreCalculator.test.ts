@@ -1,5 +1,5 @@
 import 'reflect-metadata';
-import { BowlingScoreCalculator } from '../../../src/domain/services/BowlingScoreCalculator';
+import { BowlingScoreCalculator } from '../../../src/domain/services';
 
 describe('BowlingScoreCalculator', () => {
   let calculator: BowlingScoreCalculator;
