@@ -1,5 +1,6 @@
 import 'reflect-metadata';
 import { SequenceParser } from '../../../src/domain/services';
+import { BowlingError } from '../../../src/domain/errors';
 
 describe('SequenceParser', () => {
   let parser: SequenceParser;
@@ -72,6 +73,43 @@ describe('SequenceParser', () => {
     it('should parse mixed spares and numbers', () => {
       const result = parser.parse('3/45');
       expect(result).toEqual([3, 7, 4, 5]);
+    });
+  });
+
+  describe('validation', () => {
+    it('should throw error for empty sequence', () => {
+      expect(() => parser.parse('')).toThrow(BowlingError);
+      expect(() => parser.parse('')).toThrow('Sequence cannot be empty');
+    });
+
+    it('should throw error for whitespace-only sequence', () => {
+      expect(() => parser.parse('   ')).toThrow(BowlingError);
+      expect(() => parser.parse('   ')).toThrow('Sequence cannot be empty');
+    });
+
+    it('should throw error for invalid characters', () => {
+      expect(() => parser.parse('ABC')).toThrow(BowlingError);
+      expect(() => parser.parse('ABC')).toThrow('Sequence contains invalid characters');
+    });
+
+    it('should throw error for special characters', () => {
+      expect(() => parser.parse('12#45')).toThrow(BowlingError);
+      expect(() => parser.parse('12@45')).toThrow(BowlingError);
+    });
+
+    it('should throw error for sequence starting with spare', () => {
+      expect(() => parser.parse('/5')).toThrow(BowlingError);
+      expect(() => parser.parse('/5')).toThrow('Sequence cannot start with a spare');
+    });
+
+    it('should throw error for consecutive spares', () => {
+      expect(() => parser.parse('5//3')).toThrow(BowlingError);
+      expect(() => parser.parse('5//3')).toThrow('Sequence cannot have consecutive spares');
+    });
+
+    it('should throw error for spare after strike', () => {
+      expect(() => parser.parse('X/')).toThrow(BowlingError);
+      expect(() => parser.parse('X/')).toThrow('Spare cannot follow a strike');
     });
   });
 });

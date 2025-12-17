@@ -77,3 +77,72 @@ heartbreak - 9 pins down each round, giving a score of 90
 a spare every round, giving a score of 150
 
 Have fun!
+
+## 🏗️ Arquitectura
+
+El proyecto sigue **Arquitectura Hexagonal** (Ports & Adapters):
+
+## 📦 Tecnologías
+
+- **TypeScript** - Lenguaje tipado
+- **tsyringe** - Inyección de dependencias
+- **yargs** - Parser de argumentos CLI
+- **Jest** - Framework de testing
+
+## 🚀 Instalación
+
+```bash
+npm install
+```
+
+## 🧪 Tests
+
+Ejecutar todos los tests:
+
+```bash
+npm test
+```
+
+Ejecutar tests con coverage:
+
+```bash
+npm run test:coverage
+```
+
+## 💻 Uso
+
+### CLI
+
+Ejecutar con ts-node (desarrollo):
+
+```bash
+npm run cli <sequence>
+```
+
+Ejemplos:
+
+```bash
+# Resultado simple
+npm run cli 12345123451234512345
+# Output: 60
+
+# Con formato JSON
+npm run cli XXXXXXXXXXXX
+# Output: {"score":300}
+```
+
+Casos de prueba:
+
+```bash
+# Sin strikes ni spares (60)
+npm run cli 12345123451234512345
+
+# Juego perfecto (300)
+npm run cli XXXXXXXXXXXX
+
+# Heartbreak (90)
+npm run cli 9-9-9-9-9-9-9-9-9-9-
+
+# Solo spares (150)
+npm run cli 5/5/5/5/5/5/5/5/5/5/5
+```
