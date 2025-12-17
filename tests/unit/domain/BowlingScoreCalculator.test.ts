@@ -29,5 +29,33 @@ describe('BowlingScoreCalculator', () => {
       expect(calculator.calculate(rolls)).toBe(20);
     });
   });
+
+  describe('calculate - strikes', () => {
+    it('should calculate score for a single strike followed by normal rolls', () => {
+      // Strike (10) + bonus (3+4) = 17, then 3+4=7, rest zeros
+      // Frame 1: 10 + 3 + 4 = 17
+      // Frame 2: 3 + 4 = 7
+      // Frames 3-10: 0
+      // Total: 17 + 7 = 24
+      const rolls = [10, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+      expect(calculator.calculate(rolls)).toBe(24);
+    });
+
+    it('should calculate score for two consecutive strikes', () => {
+      // Frame 1: 10 + 10 + 3 = 23
+      // Frame 2: 10 + 3 + 4 = 17
+      // Frame 3: 3 + 4 = 7
+      // Frames 4-10: 0
+      // Total: 23 + 17 + 7 = 47
+      const rolls = [10, 10, 3, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+      expect(calculator.calculate(rolls)).toBe(47);
+    });
+
+    it('should calculate perfect game (12 strikes) = 300', () => {
+      // All strikes: 10 frames * 30 points = 300
+      const rolls = [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10];
+      expect(calculator.calculate(rolls)).toBe(300);
+    });
+  });
 });
 

@@ -24,5 +24,27 @@ describe('SequenceParser', () => {
       expect(result).toEqual([9, 0, 1, 0, 2, 0, 3, 0, 4, 0]);
     });
   });
+
+  describe('parse - strikes', () => {
+    it('should parse X as 10', () => {
+      const result = parser.parse('X');
+      expect(result).toEqual([10]);
+    });
+
+    it('should parse lowercase x as 10', () => {
+      const result = parser.parse('x');
+      expect(result).toEqual([10]);
+    });
+
+    it('should parse perfect game (12 strikes)', () => {
+      const result = parser.parse('XXXXXXXXXXXX');
+      expect(result).toEqual([10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]);
+    });
+
+    it('should parse mixed strikes and numbers', () => {
+      const result = parser.parse('X45X23');
+      expect(result).toEqual([10, 4, 5, 10, 2, 3]);
+    });
+  });
 });
 
