@@ -48,6 +48,23 @@ describe('SequenceParser', () => {
     });
   });
 
+  describe('parse - miss (gutter)', () => {
+    it('should parse - as 0', () => {
+      const result = parser.parse('-');
+      expect(result).toEqual([0]);
+    });
+
+    it('should parse heartbreak sequence 9-9-9-9-9-9-9-9-9-9-', () => {
+      const result = parser.parse('9-9-9-9-9-9-9-9-9-9-');
+      expect(result).toEqual([9, 0, 9, 0, 9, 0, 9, 0, 9, 0, 9, 0, 9, 0, 9, 0, 9, 0, 9, 0]);
+    });
+
+    it('should parse mixed miss and numbers', () => {
+      const result = parser.parse('1-2-3-');
+      expect(result).toEqual([1, 0, 2, 0, 3, 0]);
+    });
+  });
+
   describe('parse - spares', () => {
     it('should parse spare as 10 minus previous roll', () => {
       const result = parser.parse('5/');

@@ -3,7 +3,7 @@ import { BowlingError } from '../errors';
 
 /**
  * Parses a bowling sequence string into an array of pin values
- * Symbols: 0-9 for pins knocked down, X for strike (10 pins), / for spare
+ * Symbols: 0-9 for pins knocked down, X for strike (10 pins), / for spare, - for miss (0 pins)
  */
 @injectable()
 export class SequenceParser {
@@ -24,6 +24,10 @@ export class SequenceParser {
         const previousRoll = rolls.length > 0 ? rolls[rolls.length - 1] : 0;
         rolls.push(10 - previousRoll);
       }
+      // Handle miss (gutter ball)
+      else if (char === '-') {
+        rolls.push(0);
+      }
       // Handle numeric values (0-9)
       else if (char >= '0' && char <= '9') {
         rolls.push(parseInt(char, 10));
@@ -40,9 +44,9 @@ export class SequenceParser {
     }
 
     // Check for invalid characters
-    const validChars = /^[0-9Xx/]+$/;
+    const validChars = /^[0-9Xx/\-]+$/;
     if (!validChars.test(sequence)) {
-      throw new BowlingError('Sequence contains invalid characters. Valid characters: 0-9, X, /');
+      throw new BowlingError('Sequence contains invalid characters. Valid characters: 0-9, X, /, -');
     }
 
     // Check for spare at the beginning

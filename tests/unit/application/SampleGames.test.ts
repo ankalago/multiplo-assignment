@@ -38,6 +38,13 @@ describe('Sample Games - Integration', () => {
     });
   });
 
+  describe('Heartbreak (9 pins each frame)', () => {
+    it('9-9-9-9-9-9-9-9-9-9- → 90', () => {
+      // 10 frames of 9 + miss = 9 each
+      expect(service.execute('9-9-9-9-9-9-9-9-9-9-')).toBe(90);
+    });
+  });
+
   describe('All ones', () => {
     it('11111111111111111111 → 20', () => {
       expect(service.execute('11111111111111111111')).toBe(20);

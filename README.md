@@ -78,71 +78,66 @@ a spare every round, giving a score of 150
 
 Have fun!
 
-## 🏗️ Arquitectura
+---
 
-El proyecto sigue **Arquitectura Hexagonal** (Ports & Adapters):
+## 🏗️ Architecture
 
-## 📦 Tecnologías
+The project follows **Hexagonal Architecture** (Ports & Adapters):
 
-- **TypeScript** - Lenguaje tipado
-- **tsyringe** - Inyección de dependencias
-- **yargs** - Parser de argumentos CLI
-- **Jest** - Framework de testing
+## 📦 Technologies
 
-## 🚀 Instalación
+- **TypeScript** (typed language)
+- **tsyringe** (dependency injection)
+- **yargs** (CLI arguments parser)
+- **Jest** (testing framework)
+
+## 🚀 Installation
 
 ```bash
-npm install
+npm ci
 ```
 
 ## 🧪 Tests
 
-Ejecutar todos los tests:
+Run all tests:
 
 ```bash
 npm test
 ```
 
-Ejecutar tests con coverage:
+Run tests with coverage:
 
 ```bash
 npm run test:coverage
 ```
 
-## 💻 Uso
+## 💻 Use
 
 ### CLI
 
-Ejecutar con ts-node (desarrollo):
+Run in development with ts-node:
 
 ```bash
-npm run cli <sequence>
+npm run cli -- <sequence>
 ```
 
-Ejemplos:
-
-```bash
-# Resultado simple
-npm run cli 12345123451234512345
-# Output: 60
-
-# Con formato JSON
-npm run cli XXXXXXXXXXXX
-# Output: {"score":300}
-```
-
-Casos de prueba:
+### Sample test cases:
 
 ```bash
 # Sin strikes ni spares (60)
-npm run cli 12345123451234512345
+npm run cli -- 12345123451234512345
 
 # Juego perfecto (300)
-npm run cli XXXXXXXXXXXX
+npm run cli -- XXXXXXXXXXXX
 
 # Heartbreak (90)
-npm run cli 9-9-9-9-9-9-9-9-9-9-
+npm run cli -- 9-9-9-9-9-9-9-9-9-9-
 
 # Solo spares (150)
-npm run cli 5/5/5/5/5/5/5/5/5/5/5
+npm run cli -- 5/5/5/5/5/5/5/5/5/5/5
 ```
+
+## What I would improve with more time
+- Complete HTTP server implementation
+- More edge case handling
+- Better error messages
